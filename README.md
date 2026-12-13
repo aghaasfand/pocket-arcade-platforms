@@ -40,3 +40,17 @@ Example entry (a browser game that is played with the phone as a gamepad):
 - Games a person deleted on their TV stay deleted, even if they are in this list.
 
 You only need the entries that are new or changed; the file does not have to repeat the whole built-in list (this copy does, so it matches the app).
+
+
+## Ad blocker list (`adblock/hosts.txt`)
+Pocket Arcade's built-in ad blocker downloads `adblock/hosts.txt` from this repo (when the TV starts, at most once a day, and when someone presses **Update games from GitHub**).
+
+Address: `https://raw.githubusercontent.com/aghaasfand/pocket-arcade-platforms/main/adblock/hosts.txt`
+
+- One domain per line. A domain also blocks all its subdomains (`doubleclick.net` blocks `ads.g.doubleclick.net`). Lines starting with `#` are comments. Lowercase only.
+- **Fix a false positive** (a game or site stopped working): add a line `@@that-domain.com` anywhere in the file. Exceptions always win. Commit to **main**; the next update picks it up.
+- **Block one more ad network**: add its domain on a new line.
+- The app only accepts the file if it has at least 1,000 valid domains and is mostly valid lines (so a mistake or a GitHub error page can't switch the blocker off); otherwise it keeps its last good copy or its built-in list. This file **replaces** the built-in list, so keep it complete.
+- Games the blocker must never touch (every tile's own site, AirConsole, Jackbox, Gaming Couch) are protected in the app itself, even if they appear in this file.
+
+Source and licence: generated from [StevenBlack/hosts](https://github.com/StevenBlack/hosts) "unified" (MIT licence; it merges AdAway, Dan Pollock's list, URLhaus and others, each with its own licence), plus 8 extra ad networks used by game sites. Built Dec 14 2026, 87,688 domains. Regenerate with `tools/build-adlist.py` in the app repo.
