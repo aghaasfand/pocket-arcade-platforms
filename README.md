@@ -6,24 +6,25 @@ The app downloads `platforms.json` from this repo (press **Update games from Git
 Raw address the app uses:
 `https://raw.githubusercontent.com/aghaasfand/pocket-arcade-platforms/main/platforms.json`
 
+> **What belongs in this list (from v1.4):** multiplayer platforms where the **TV shows the game and phones are the controllers** (AirConsole, Jackbox, Gaming Couch, PlayCloud, PadConsole...). Single-player and web-game portals (CrazyGames, Poki, retro sites) were removed. Use group `party` and `"mode": "trackpad"` for these.
+
 ## How to add a game
 1. Open `platforms.json` and add one entry inside the `"platforms"` list (copy an existing one and change it).
 2. Commit to the **main** branch. The next time someone presses **Update games from GitHub**, it appears.
 
-Example entry (a browser game that is played with the phone as a gamepad):
+Example entry (a party platform: the TV opens its page, phones join with a code):
 
 ```json
 {
   "id": "my-cool-game-example",
   "name": "Cool Game",
   "type": "webview",
-  "group": "arcades",
+  "group": "party",
   "url": "https://example.com/cool-game/",
   "players": "1-2",
   "screen": "shared",
-  "preset": "wasd",
   "color": "blue",
-  "badge": "ARCADE",
+  "badge": "PARTY",
   "description": "One line shown on the tile."
 }
 ```
